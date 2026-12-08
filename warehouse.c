@@ -40,7 +40,17 @@ void addProduct() {
 
     printf("Enter ID: ");
     scanf("%d", &n->id);
-
+    struct Node *temp=head;
+    while(temp!=NULL)
+    {
+        if(temp->id==n->id)
+        {
+            printf("Product is already exists!\n");
+            free(n);
+            return;
+        }
+        temp=temp->next;
+    }
     printf("Enter Name: ");
     scanf("%29s", n->name);
 
